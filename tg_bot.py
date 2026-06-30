@@ -1,9 +1,13 @@
 # bot.py
 import asyncio
 import logging
+import shlex
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters.command import Command
+from pydantic import ValidationError
+
 from utilities.http_client import ApiClient
+from utilities.api_models import Detective
 
 API_BASE_URL = "http://localhost:8000"
 BOT_TOKEN = '8664447680:AAHWl9_aPtPn5wda2do6UZgLBShN1biDXc0'
@@ -48,7 +52,7 @@ async def cmd_locations(message: types.Message):
         locations = data[0] if isinstance(data, list) else data
         await message.answer(format_locations(locations))
     else:
-        await message.answer(f"⚠️ Ошибка API: статус {response.status}")
+        await message.answer(f"Ошибка API: статус {response.status}")
 
 
 @dp.message(Command('detectives'))
@@ -59,7 +63,30 @@ async def cmd_detectives(message: types.Message):
         detectives = data[0] if isinstance(data, list) else data
         await message.answer(format_detectives(detectives))
     else:
-        await message.answer(f"⚠️ Ошибка API: статус {response.status}")
+        await message.answer(f"Ошибка API: статус {response.status}")
+
+
+@dp.message(Command('create_detective'))
+async def cmd_create_detective(message: types.Message):
+    try:
+        parts = shlex.split(message.text)
+        if len(parts) != 4:
+            return await message.answer(
+                'Слишком много аргументов, сообщение должно соответствовать следующему шаблону: "Имя Фамилия" 1 1')
+        _, name, clue_count, location_id = parts
+        try:
+            data = Detective(name=name, clue_count=int(clue_count), location_id=int(location_id))
+        except (ValidationError, ValueError, TypeError) as e:
+            return await message.answer(f"Ошибка валидации: {e}")
+        response = await api_client.create_detective(data)
+        if response.status == 200:
+            await message.answer("Детектив успешно создан!")
+        else:
+            error_data = await response.json()
+            detail = error_data.get('detail', 'Нет описания ошибки')
+            return await message.answer(f'Ошибка {response.status}: {detail}')
+    except Exception as e:
+        return await message.answer(f'Что то не так {e}')
 
 
 async def main():

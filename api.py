@@ -5,6 +5,8 @@ from fastapi import FastAPI, HTTPException
 from db import database, db_methods
 from sqlalchemy import Table
 
+from utilities.api_models import Detective
+
 app = FastAPI()
 detectives_table = Table('Detective', database.metadata_obj, autoload_with=database.engine)
 locations_table = Table('Location', database.metadata_obj, autoload_with=database.engine)
@@ -22,11 +24,11 @@ async def get_locations():
     return res, 200
 
 
-@app.post('/detectives/{detective_id}')
-async def create_detective(name, clue_count, location_id):
+@app.post('/new_detective')
+async def create_detective(data: Detective):
     try:
-        db_methods.insert_detective(detectives_table, name, clue_count, location_id)
-        return {'detective name': name, 'clue count': clue_count}, 201
+        db_methods.insert_detective(detectives_table, data.name, data.clue_count, data.location_id)
+        return {'detective name': data.name, 'clue count': data.clue_count}, 200
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 

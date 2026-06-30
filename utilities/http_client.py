@@ -1,6 +1,10 @@
 # api_client.py
 import aiohttp
 from typing import Optional
+from utilities.api_models import Detective
+
+
+# from main import session
 
 
 class ApiClient:
@@ -25,6 +29,10 @@ class ApiClient:
         """GET /detectives — возвращает aiohttp.ClientResponse"""
         session = await self._get_session()
         return await session.get(f"{self.base_url}/detectives")
+
+    async def create_detective(self, data: Detective):
+        session = await self._get_session()
+        return await session.post(f"{self.base_url}/new_detective", json=data.model_dump())
 
     async def close(self):
         """Закрыть сессию (вызывать при завершении работы)"""
