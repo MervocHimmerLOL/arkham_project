@@ -50,8 +50,6 @@ Headers: Accept: application/json
 
 ## ТЕСТ-КЕЙС 2
 
-**Приоритет:** 1 High
-
 **Название:** Получить список локаций (Вызов метода GET /locations)
 
 **Предусловия:** 
@@ -96,8 +94,6 @@ Headers: Accept: application/json
 
 ## ТЕСТ-КЕЙС 3
 
-**Приоритет:** 1 High
-
 **Название:** Создать нового детектива (Вызов метода POST /new_detective)
 
 **Предусловия:** 
@@ -112,7 +108,7 @@ URL: `http://localhost:8000/new_detective`
 Тело запроса (модель Detective):
 ```json
 {
-  "name": "Philip Marlowe",
+  "name": "TEST DATA100321",
   "clue_count": 10,
   "location_id": 1
 }
@@ -137,7 +133,7 @@ URL: `http://localhost:8000/new_detective`
 - Тело ответа в формате JSON возвращается от сервера и будет иметь следующий вид:
 ```json
 {
-  "detective name": "Philip Marlowe",
+  "detective name": "TEST DATA100321",
   "clue count": 10
 }
 ```
@@ -153,11 +149,11 @@ URL: `http://localhost:8000/new_detective`
 
 ## ТЕСТ-КЕЙС 4 
 
-**Название:** Создать детектива с существующим именем (Негативный тест POST /new_detective)
+**Название:** Создать детектива с существующим именем
 
 **Предусловия:** 
 - Headers request: Content-Type: application/json
-- Детектив с именем "Sherlock Holmes" уже существует в базе данных
+- Детектив с именем "TEST DATA100321" уже существует в базе данных
 
 **Тестовые данные:**
 URL: `http://localhost:8000/new_detective`
@@ -166,9 +162,9 @@ URL: `http://localhost:8000/new_detective`
 Тело запроса:
 ```json
 {
-  "name": "Sherlock Holmes",
-  "clue_count": 5,
-  "location_id": 2
+  "name": "TEST DATA100321",
+  "clue_count": 11,
+  "location_id": 1
 }
 ```
 
@@ -190,6 +186,6 @@ URL: `http://localhost:8000/new_detective`
 - Тело ответа содержит сообщение об ошибке:
 ```json
 {
-  "detail": "Детектив Sherlock Holmes уже существует"
+  "detail": "Детектив TEST DATA100321 уже существует"
 }
 ```

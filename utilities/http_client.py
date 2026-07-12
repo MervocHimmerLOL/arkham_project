@@ -1,6 +1,8 @@
 # api_client.py
 import aiohttp
 from typing import Optional
+
+from main import session
 from utilities.api_models import Detective
 
 
@@ -33,6 +35,10 @@ class ApiClient:
     async def create_detective(self, data: Detective):
         session = await self._get_session()
         return await session.post(f"{self.base_url}/new_detective", json=data.model_dump())
+
+    async def delete_detective(self, data: Detective):
+        session = await self._get_session()
+        return await session.delete(f"{self.base_url}/delete_detective", json=data.model_dump())
 
     async def close(self):
         """Закрыть сессию (вызывать при завершении работы)"""

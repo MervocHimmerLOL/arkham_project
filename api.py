@@ -1,7 +1,7 @@
 from http.client import HTTPException
 
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Body
 from db import database, db_methods
 from sqlalchemy import Table
 
@@ -31,6 +31,15 @@ async def create_detective(data: Detective):
         return {'detective name': data.name, 'clue count': data.clue_count}, 200
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.delete('/delete_detective')
+async def delete_detective(data: Detective):
+    try:
+        db_methods.delete_detective(detectives_table, data.name)
+        return {'message': f'Детектив {data.name} успешно удалён'}, 200
+    except Exception as e:
+        raise HTTPException(status_code=404, detail=str(e))
 
 
 if __name__ == '__main__':

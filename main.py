@@ -27,6 +27,6 @@ detectives_table = Table('Detective', database.metadata_obj, autoload_with=datab
 # print(char.name)
 # print(char.current_location.name)        # → A
 # print(char.current_location.next.name)   # → B
-insert_detective(detectives_table, 'James Murdocck', 0, cur_location=0)
+# insert_detective(detectives_table, 'James Murdocck', 0, cur_location=0)
 
 session.close()
